@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="PENTOL ASIK DIGITAL — Aplikasi Kasir dan Manajemen Usaha Pentol Asik Roni, Jalan Sersan Nasrul, Kabupaten Pamekasan.">
+  <title>PENTOL ASIK DIGITAL — Kasir &amp; Manajemen Usaha</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo-pentol-asik.svg">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Stylesheets (Relative paths for GitHub Pages compatibility) -->
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="assets/css/print.css" media="print">
+</head>
+<body>
+  <!-- =========================================================
+       HALAMAN LOGIN (PEMBATAS AKSES SISI TAMPILAN)
+  ========================================================== -->
+  <section id="login-screen" class="login-screen" aria-label="Halaman Masuk Aplikasi">
+    <div class="login-bg-accent" aria-hidden="true"></div>
+    <div class="login-container">
+      <div class="login-brand-panel">
+        <div class="login-brand-header">
+          <img src="assets/images/logo-pentol-asik.svg" alt="Logo PENTOL ASIK DIGITAL" class="login-logo">
+          <div>
+            <span class="brand-pill">Aplikasi Usaha Kuliner</span>
+            <h1>PENTOL ASIK DIGITAL</h1>
+          </div>
+        </div>
+        <p class="login-tagline">
+          Sistem Kasir (POS), Manajemen Produk Pentol, Stok Bahan Baku, dan Laporan Penjualan untuk operasional usaha yang rapi dan modern.
+        </p>
+
+        <div class="business-identity-card">
+          <div class="identity-row">
+            <i data-lucide="store"></i>
+            <div>
+              <span class="identity-label">Nama Usaha</span>
+              <strong class="identity-value">Pentol Asik Roni</strong>
+            </div>
+          </div>
+          <div class="identity-row">
+            <i data-lucide="map-pin"></i>
+            <div>
+              <span class="identity-label">Lokasi Usaha</span>
+              <strong class="identity-value">Jalan Sersan Nasrul, Kabupaten Pamekasan</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="security-notice">
+          <i data-lucide="info"></i>
+          <div>
+            <strong>Catatan Sistem Statis &amp; Penyimpanan Lokal:</strong>
+            <p>
+              Aplikasi ini berjalan langsung di browser menggunakan <strong>LocalStorage</strong>. Data hanya tersimpan pada browser dan perangkat yang digunakan (tidak tersinkronisasi otomatis antarperangkat). Login ini berfungsi sebagai pembatas akses pada sisi tampilan (UI), bukan autentikasi server yang aman untuk penggunaan publik.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="login-form-panel">
+        <div class="login-form-header">
+          <h2>Masuk ke Sistem</h2>
+          <p>Silakan masuk menggunakan akun Admin / Pemilik atau Kasir.</p>
+        </div>
+
+        <form id="login-form" class="login-form" novalidate>
+          <div class="form-group">
+            <label for="login-username">Nama Pengguna (Username)</label>
+            <div class="input-with-icon">
+              <i data-lucide="user"></i>
+              <input
+                type="text"
+                id="login-username"
+                name="username"
+                placeholder="Masukkan username"
+                autocomplete="username"
+                required
+              >
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="login-password">Kata Sandi</label>
+            <div class="input-with-icon">
+              <i data-lucide="lock"></i>
+              <input
+                type="password"
+                id="login-password"
+                name="password"
+                placeholder="Masukkan kata sandi"
+                autocomplete="current-password"
+                required
+              >
+              <button
+                type="button"
+                id="toggle-password-btn"
+                class="input-action-btn"
+                aria-label="Tampilkan atau sembunyikan kata sandi"
+                title="Tampilkan / Sembunyikan Kata Sandi"
+              >
+                <i data-lucide="eye"></i>
+              </button>
+            </div>
+          </div>
+
+          <div id="login-error" class="form-alert hidden" role="alert">
+            <i data-lucide="alert-circle"></i>
+            <span id="login-error-text"></span>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block btn-lg">
+            <i data-lucide="log-in"></i>
+            <span>Masuk ke Aplikasi</span>
+          </button>
+        </form>
+
+        <div class="demo-accounts-box">
+          <div class="demo-accounts-title">
+            <span class="badge badge-demo">DEMO</span>
+            <span>Akun Pengujian Awal</span>
+          </div>
+          <div class="demo-account-buttons">
+            <button type="button" class="demo-account-btn" data-demo-user="admin" data-demo-pass="admin123">
+              <div class="demo-role">
+                <i data-lucide="shield-check"></i>
+                <strong>Admin / Pemilik</strong>
+              </div>
+              <small>User: <code>admin</code> &bull; Sandi: <code>admin123</code></small>
+              <span class="demo-access-desc">Akses seluruh menu &amp; pengaturan</span>
+            </button>
+            <button type="button" class="demo-account-btn" data-demo-user="kasir" data-demo-pass="kasir123">
+              <div class="demo-role">
+                <i data-lucide="calculator"></i>
+                <strong>Kasir</strong>
+              </div>
+              <small>User: <code>kasir</code> &bull; Sandi: <code>kasir123</code></small>
+              <span class="demo-access-desc">Dashboard, Kasir/POS, Riwayat &amp; Struk</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SHELL APLIKASI UTAMA
+  ========================================================== -->
+  <div id="app-shell" class="app-shell hidden">
+    <!-- Backdrop untuk drawer mobile -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- SIDEBAR NAVIGASI -->
+    <aside id="sidebar" class="sidebar" aria-label="Navigasi Utama">
+      <div class="sidebar-header">
+        <a href="#dashboard" class="sidebar-brand" data-nav-link="dashboard">
+          <img src="assets/images/logo-pentol-asik.svg" alt="Logo PENTOL ASIK DIGITAL" class="sidebar-logo">
+          <div class="sidebar-brand-text">
+            <span class="brand-name">PENTOL ASIK DIGITAL</span>
+            <span class="brand-sub">Pentol Asik Roni</span>
+          </div>
+        </a>
+        <button type="button" id="sidebar-collapse-btn" class="icon-btn sidebar-collapse-btn" title="Perkecil / Lebarkan Sidebar" aria-label="Perkecil atau lebarkan sidebar">
+          <i data-lucide="panel-left-close"></i>
+        </button>
+        <button type="button" id="sidebar-close-btn" class="icon-btn sidebar-close-btn" title="Tutup Menu" aria-label="Tutup menu navigasi">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+
+      <div class="sidebar-section-label">Menu Utama</div>
+
+      <nav class="sidebar-nav" aria-label="Menu Aplikasi">
+        <button type="button" class="nav-item active" data-page="dashboard" data-roles="admin,kasir">
+          <span class="nav-icon"><i data-lucide="layout-dashboard"></i></span>
+          <span class="nav-text">Dashboard</span>
+        </button>
+
+        <button type="button" class="nav-item" data-page="kasir" data-roles="admin,kasir">
+          <span class="nav-icon"><i data-lucide="shopping-bag"></i></span>
+          <span class="nav-text">Kasir / POS</span>
+        </button>
+
+        <button type="button" class="nav-item" data-page="produk" data-roles="admin">
+          <span class="nav-icon"><i data-lucide="utensils"></i></span>
+          <span class="nav-text">Data Produk</span>
+        </button>
+
+        <button type="button" class="nav-item" data-page="stok" data-roles="admin">
+          <span class="nav-icon"><i data-lucide="boxes"></i></span>
+          <span class="nav-text">Stok Bahan Baku</span>
+        </button>
+
+        <button type="button" class="nav-item" data-page="transaksi" data-roles="admin,kasir">
+          <span class="nav-icon"><i data-lucide="receipt-text"></i></span>
+          <span class="nav-text">Riwayat Transaksi</span>
+        </button>
+
+        <button type="button" class="nav-item" data-page="laporan" data-roles="admin">
+          <span class="nav-icon"><i data-lucide="bar-chart-3"></i></span>
+          <span class="nav-text">Laporan Penjualan</span>
+        </button>
+
+        <button type="button" class="nav-item" data-page="pengaturan" data-roles="admin">
+          <span class="nav-icon"><i data-lucide="settings"></i></span>
+          <span class="nav-text">Pengaturan</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-store-info">
+          <div class="store-badge">
+            <i data-lucide="map-pin"></i>
+            <div>
+              <strong>Pentol Asik Roni</strong>
+              <span>Jl. Sersan Nasrul, Pamekasan</span>
+            </div>
+          </div>
+          <div class="storage-status-pill" title="Penyimpanan browser lokal">
+            <span class="status-dot"></span>
+            <span>Static App &bull; LocalStorage</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- KONTEN UTAMA -->
+    <div class="app-main-wrapper">
+      <!-- HEADER / TOPBAR -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" id="mobile-menu-btn" class="icon-btn mobile-menu-btn" aria-label="Buka menu navigasi">
+            <i data-lucide="menu"></i>
+          </button>
+          <div class="topbar-title-group">
+            <div class="topbar-app-tag">PENTOL ASIK DIGITAL</div>
+            <h1 id="page-title" class="page-title">Dashboard</h1>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="topbar-clock" id="topbar-clock" aria-live="off">
+            <i data-lucide="calendar-clock"></i>
+            <span id="topbar-datetime">Memuat waktu...</span>
+          </div>
+
+          <div class="user-profile-chip" id="user-profile-chip">
+            <div class="user-avatar" id="header-user-avatar">A</div>
+            <div class="user-meta">
+              <span class="user-display-name" id="header-user-name">Admin / Pemilik</span>
+              <span class="user-role-badge" id="header-user-role">Admin / Pemilik</span>
+            </div>
+          </div>
+
+          <button type="button" id="btn-logout" class="btn btn-outline-danger btn-sm" title="Keluar dari sesi">
+            <i data-lucide="log-out"></i>
+            <span class="btn-label-desktop">Keluar</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- AREA HALAMAN DINAMIS -->
+      <main id="main-content" class="main-content">
+        <!-- 1. HALAMAN DASHBOARD -->
+        <section id="page-dashboard" class="page-view active" aria-labelledby="page-title">
+          <div class="phase-hero-banner">
+            <div class="phase-hero-content">
+              <span class="badge badge-orange">
+                <i data-lucide="sparkles"></i>
+                PENTOL ASIK DIGITAL
+              </span>
+              <h2>Ringkasan Usaha Hari Ini</h2>
+              <p>
+                Pantau penjualan, transaksi, ketersediaan menu pentol, dan kondisi stok bahan baku secara otomatis dari data yang tersimpan di browser Anda.
+              </p>
+              <div class="hero-actions">
+                <button type="button" class="btn btn-primary" data-goto-page="kasir">
+                  <i data-lucide="shopping-bag"></i>
+                  <span>Buka Menu Kasir / POS</span>
+                </button>
+                <button type="button" class="btn btn-secondary" data-goto-page="transaksi">
+                  <i data-lucide="receipt-text"></i>
+                  <span>Lihat Riwayat Transaksi</span>
+                </button>
+              </div>
+            </div>
+            <div class="phase-hero-aside">
+              <div class="identity-summary-box">
+                <img src="assets/images/logo-pentol-asik.svg" alt="PENTOL ASIK DIGITAL" class="identity-box-logo">
+                <div>
+                  <strong id="dash-business-name">Pentol Asik Roni</strong>
+                  <p id="dash-business-address">Jalan Sersan Nasrul, Kabupaten Pamekasan</p>
+                  <span class="role-access-summary" id="dashboard-role-note">Hak akses aktif: Admin / Pemilik</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="dash-low-stock-alert" class="alert-banner alert-banner-warning hidden"></div>
+
+          <div class="stats-grid stats-grid-5">
+            <article class="stat-card">
+              <div class="stat-card-top">
+                <span class="stat-label">Penjualan Hari Ini</span>
+                <span class="stat-icon icon-orange"><i data-lucide="wallet"></i></span>
+              </div>
+              <div class="stat-value" id="stat-sales-today">Rp 0</div>
+              <div class="stat-foot">Transaksi berstatus Dikonfirmasi Kasir</div>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-card-top">
+                <span class="stat-label">Transaksi Hari Ini</span>
+                <span class="stat-icon icon-navy"><i data-lucide="receipt"></i></span>
+              </div>
+              <div class="stat-value" id="stat-trx-today">0</div>
+              <div class="stat-foot">Jumlah transaksi valid hari ini</div>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-card-top">
+                <span class="stat-label">Produk Pentol Aktif</span>
+                <span class="stat-icon icon-emerald"><i data-lucide="utensils"></i></span>
+              </div>
+              <div class="stat-value" id="stat-products-active">0</div>
+              <div class="stat-foot" id="stat-products-foot">Dari total 0 produk pentol terdaftar</div>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-card-top">
+                <span class="stat-label">Jumlah Bahan Baku</span>
+                <span class="stat-icon icon-navy"><i data-lucide="boxes"></i></span>
+              </div>
+              <div class="stat-value" id="stat-ingredients-count">0</div>
+              <div class="stat-foot">Item bahan baku terdaftar di gudang</div>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-card-top">
+                <span class="stat-label">Stok Bahan Menipis</span>
+                <span class="stat-icon icon-amber"><i data-lucide="alert-triangle"></i></span>
+              </div>
+              <div class="stat-value" id="stat-low-stock-count">0</div>
+              <div class="stat-foot">Bahan pada atau di bawah stok minimum</div>
+            </article>
+          </div>
+
+          <div class="dashboard-grid-2">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h4>Grafik Penjualan (7 Hari Terakhir)</h4>
+                  <p>Akumulasi pendapatan harian dari transaksi terkonfirmasi</p>
+                </div>
+                <i data-lucide="trending-up" class="card-header-icon"></i>
+              </div>
+              <div class="card-body">
+                <div class="chart-box">
+                  <canvas id="dashboard-sales-chart"></canvas>
+                </div>
+                <p id="dashboard-sales-chart-empty" class="chart-empty-note hidden">Belum ada data penjualan dalam 7 hari terakhir.</p>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h4>Grafik Produk Pentol Terlaris</h4>
+                  <p>5 menu pentol dengan jumlah terjual terbanyak</p>
+                </div>
+                <i data-lucide="award" class="card-header-icon"></i>
+              </div>
+              <div class="card-body">
+                <div class="chart-box">
+                  <canvas id="dashboard-top-products-chart"></canvas>
+                </div>
+                <p id="dashboard-top-chart-empty" class="chart-empty-note hidden">Belum ada produk terjual untuk ditampilkan.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="dashboard-grid-2" style="margin-top: 20px;">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h4>Ringkasan Metode Pembayaran &amp; Jam Ramai</h4>
+                  <p>Rekap metode pembayaran terkonfirmasi dan waktu tersibuk</p>
+                </div>
+                <i data-lucide="clock" class="card-header-icon"></i>
+              </div>
+              <div class="card-body">
+                <div class="peak-hour-card">
+                  <span class="peak-hour-label">Jam Transaksi Paling Ramai</span>
+                  <strong id="dash-peak-hour">Belum ada transaksi</strong>
+                  <small id="dash-peak-hour-desc">Jam transaksi paling ramai akan terhitung otomatis setelah ada penjualan.</small>
+                </div>
+                <div id="dash-payment-summary" class="payment-summary-list"></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h4>Akses Cepat Modul</h4>
+                  <p>Navigasi sesuai hak akses akun aktif</p>
+                </div>
+                <i data-lucide="compass" class="card-header-icon"></i>
+              </div>
+              <div class="card-body">
+                <div class="quick-nav-grid" id="dashboard-quick-nav"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top: 20px;">
+            <div class="card-header">
+              <div>
+                <h4>Daftar Transaksi Terbaru</h4>
+                <p>6 transaksi terakhir yang tercatat di sistem</p>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" data-goto-page="transaksi">
+                <span>Lihat Semua</span>
+              </button>
+            </div>
+            <div class="card-body" id="dash-recent-transactions"></div>
+          </div>
+        </section>
+
+        <!-- 2. HALAMAN KASIR / POS -->
+        <section id="page-kasir" class="page-view" aria-label="Halaman Kasir Point of Sale">
+          <div class="pos-layout">
+            <div class="pos-catalog-column">
+              <div class="toolbar-card">
+                <div class="search-input-box">
+                  <i data-lucide="search"></i>
+                  <input type="text" id="kasir-search-input" class="form-control" placeholder="Cari produk pentol...">
+                </div>
+                <select id="kasir-category-filter" class="form-control toolbar-select" aria-label="Filter kategori pentol">
+                  <option value="all">Semua Kategori Pentol</option>
+                </select>
+              </div>
+              <div id="kasir-catalog-grid" class="pos-catalog-grid"></div>
+            </div>
+
+            <aside class="pos-cart-column">
+              <div class="card pos-cart-card">
+                <div class="card-header">
+                  <div>
+                    <h4>Keranjang Pesanan</h4>
+                    <p id="kasir-cart-count">0 item</p>
+                  </div>
+                  <button type="button" id="kasir-clear-cart-btn" class="btn btn-outline-danger btn-xs" title="Kosongkan keranjang">
+                    <i data-lucide="trash-2"></i>
+                    <span>Kosongkan</span>
+                  </button>
+                </div>
+
+                <div class="card-body pos-cart-body">
+                  <div id="kasir-cart-items" class="pos-cart-items"></div>
+
+                  <div class="pos-totals-box">
+                    <div class="pos-total-row">
+                      <span>Subtotal</span>
+                      <strong id="kasir-subtotal">Rp 0</strong>
+                    </div>
+                    <div class="pos-total-row grand-total">
+                      <span>Total Pembayaran</span>
+                      <strong id="kasir-total">Rp 0</strong>
+                    </div>
+                  </div>
+
+                  <div class="pos-payment-section">
+                    <label class="pos-section-label">Metode Pembayaran</label>
+                    <div class="payment-methods-grid">
+                      <button type="button" class="payment-method-btn active" data-method="Tunai">
+                        <i data-lucide="banknote"></i>
+                        <span>Tunai</span>
+                      </button>
+                      <button type="button" class="payment-method-btn" data-method="Transfer Bank">
+                        <i data-lucide="landmark"></i>
+                        <span>Transfer Bank</span>
+                      </button>
+                      <button type="button" class="payment-method-btn" data-method="QRIS">
+                        <i data-lucide="qr-code"></i>
+                        <span>QRIS</span>
+                      </button>
+                    </div>
+
+                    <div id="kasir-cash-panel" class="payment-detail-panel">
+                      <div class="form-group">
+                        <label for="kasir-cash-input">Uang Diterima (Rp)</label>
+                        <input type="number" id="kasir-cash-input" class="form-control" min="0" step="500" placeholder="Masukkan nominal tunai">
+                      </div>
+                      <div id="kasir-cash-presets" class="cash-presets">
+                        <button type="button" class="btn btn-secondary btn-xs" data-cash-preset="exact">Uang Pas</button>
+                        <button type="button" class="btn btn-secondary btn-xs" data-cash-preset="10000">10 rb</button>
+                        <button type="button" class="btn btn-secondary btn-xs" data-cash-preset="20000">20 rb</button>
+                        <button type="button" class="btn btn-secondary btn-xs" data-cash-preset="50000">50 rb</button>
+                        <button type="button" class="btn btn-secondary btn-xs" data-cash-preset="100000">100 rb</button>
+                      </div>
+                      <div class="change-display-box">
+                        <span>Uang Kembalian</span>
+                        <strong id="kasir-change-amount">Rp 0</strong>
+                      </div>
+                    </div>
+
+                    <div id="kasir-transfer-panel" class="payment-detail-panel hidden">
+                      <div class="info-callout">
+                        <i data-lucide="info"></i>
+                        <span>Periksa mutasi masuk pada aplikasi/rekening bank usaha secara manual sebelum mengonfirmasi pembayaran Transfer Bank.</span>
+                      </div>
+                    </div>
+
+                    <div id="kasir-qris-panel" class="payment-detail-panel hidden">
+                      <div class="info-callout">
+                        <i data-lucide="qr-code"></i>
+                        <span>Klik tombol di bawah untuk menampilkan gambar QRIS resmi usaha. Konfirmasi pembayaran dilakukan manual oleh kasir setelah mengecek dashboard merchant.</span>
+                      </div>
+                    </div>
+
+                    <div class="form-group" style="margin-top: 12px; margin-bottom: 14px;">
+                      <label for="kasir-payment-note">Catatan Transaksi (Opsional)</label>
+                      <input type="text" id="kasir-payment-note" class="form-control" placeholder="Contoh: Nama pembeli / pedas / tanpa saus">
+                    </div>
+
+                    <button type="button" id="kasir-checkout-btn" class="btn btn-primary btn-block btn-lg" disabled>
+                      <i data-lucide="check-circle-2"></i>
+                      <span id="kasir-checkout-label">Simpan &amp; Bayar Tunai</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- 3. HALAMAN DATA PRODUK -->
+        <section id="page-produk" class="page-view" aria-label="Halaman Data Produk Pentol">
+          <div class="page-action-header">
+            <div>
+              <h3>Manajemen Produk Pentol</h3>
+              <p id="produk-count-summary">Menampilkan 0 produk pentol</p>
+            </div>
+            <button type="button" id="btn-add-produk" class="btn btn-primary">
+              <i data-lucide="plus"></i>
+              <span>Tambah Produk Pentol</span>
+            </button>
+          </div>
+
+          <div class="toolbar-card">
+            <div class="search-input-box">
+              <i data-lucide="search"></i>
+              <input type="text" id="produk-search-input" class="form-control" placeholder="Cari nama produk pentol...">
+            </div>
+            <select id="produk-filter-category" class="form-control toolbar-select" aria-label="Filter kategori">
+              <option value="all">Semua Kategori</option>
+            </select>
+            <select id="produk-filter-status" class="form-control toolbar-select" aria-label="Filter status">
+              <option value="all">Semua Status</option>
+              <option value="tersedia">Tersedia</option>
+              <option value="habis">Habis</option>
+            </select>
+          </div>
+
+          <div id="produk-grid" class="products-grid"></div>
+        </section>
+
+        <!-- 4. HALAMAN STOK BAHAN BAKU -->
+        <section id="page-stok" class="page-view" aria-label="Halaman Stok Bahan Baku">
+          <div class="page-action-header">
+            <div>
+              <h3>Stok Bahan Baku &amp; Komposisi Produk</h3>
+              <p>Kelola gudang bahan baku, mutasi stok, notifikasi stok menipis, dan resep komposisi produk pentol.</p>
+            </div>
+            <button type="button" id="btn-add-ingredient" class="btn btn-primary">
+              <i data-lucide="plus"></i>
+              <span>Tambah Bahan Baku</span>
+            </button>
+          </div>
+
+          <div id="stok-low-banner" class="alert-banner alert-banner-warning hidden"></div>
+
+          <div class="tabs-bar">
+            <button type="button" class="tab-btn active" data-tab="ingredients">Daftar Bahan Baku</button>
+            <button type="button" class="tab-btn" data-tab="movements">Riwayat Pergerakan Stok</button>
+            <button type="button" class="tab-btn" data-tab="recipes">Komposisi Per Produk</button>
+          </div>
+
+          <div id="stok-tab-ingredients" class="tab-panel active">
+            <div class="card">
+              <div class="card-header">
+                <div class="search-input-box" style="max-width: 340px; width: 100%;">
+                  <i data-lucide="search"></i>
+                  <input type="text" id="stok-search-input" class="form-control" placeholder="Cari bahan baku atau satuan...">
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="table-responsive">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th>Nama Bahan Baku</th>
+                        <th>Stok Saat Ini</th>
+                        <th>Stok Minimum</th>
+                        <th>Status</th>
+                        <th>Terakhir Diperbarui</th>
+                        <th>Aksi</th>
+                      </tr>
+                    </thead>
+                    <tbody id="stok-ingredients-tbody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="stok-tab-movements" class="tab-panel">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h4>Riwayat Pergerakan Stok</h4>
+                  <p>100 mutasi stok terbaru (Stok Awal, Masuk, Keluar, Penyesuaian, Penjualan Otomatis)</p>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="table-responsive">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th>Waktu</th>
+                        <th>Bahan Baku</th>
+                        <th>Jenis Mutasi</th>
+                        <th>Jumlah</th>
+                        <th>Perubahan</th>
+                        <th>Catatan</th>
+                      </tr>
+                    </thead>
+                    <tbody id="stok-movements-tbody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="stok-tab-recipes" class="tab-panel">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h4>Pengaturan Komposisi Bahan Baku Produk</h4>
+                  <p>Pilih produk pentol lalu tentukan bahan baku dan takarannya per 1 unit terjual</p>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="form-group" style="max-width: 420px;">
+                  <label for="recipe-product-select">Pilih Produk Pentol</label>
+                  <select id="recipe-product-select" class="form-control"></select>
+                </div>
+                <div id="recipe-editor-container"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. HALAMAN RIWAYAT TRANSAKSI -->
+        <section id="page-transaksi" class="page-view" aria-label="Halaman Riwayat Transaksi">
+          <div class="page-action-header">
+            <div>
+              <h3>Riwayat Transaksi</h3>
+              <p id="transaksi-count-summary">Menampilkan 0 transaksi</p>
+            </div>
+          </div>
+
+          <div class="toolbar-card toolbar-wrap">
+            <div class="search-input-box">
+              <i data-lucide="search"></i>
+              <input type="text" id="trx-filter-search" class="form-control" placeholder="Cari nomor transaksi atau produk...">
+            </div>
+            <input type="date" id="trx-filter-date" class="form-control toolbar-date" aria-label="Filter tanggal transaksi">
+            <select id="trx-filter-method" class="form-control toolbar-select" aria-label="Filter metode pembayaran">
+              <option value="all">Semua Metode</option>
+              <option value="Tunai">Tunai</option>
+              <option value="Transfer Bank">Transfer Bank</option>
+              <option value="QRIS">QRIS</option>
+            </select>
+            <select id="trx-filter-status" class="form-control toolbar-select" aria-label="Filter status pembayaran">
+              <option value="all">Semua Status</option>
+              <option value="Dikonfirmasi Kasir">Dikonfirmasi Kasir</option>
+              <option value="Menunggu Konfirmasi">Menunggu Konfirmasi</option>
+              <option value="Dibatalkan">Dibatalkan</option>
+            </select>
+            <button type="button" id="trx-reset-filters-btn" class="btn btn-secondary btn-sm">Reset Filter</button>
+          </div>
+
+          <div class="card">
+            <div class="card-body">
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>No. Transaksi</th>
+                      <th>Tanggal &amp; Waktu</th>
+                      <th>Produk</th>
+                      <th>Jumlah</th>
+                      <th>Total</th>
+                      <th>Metode</th>
+                      <th>Status</th>
+                      <th>Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody id="transaksi-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. HALAMAN LAPORAN PENJUALAN -->
+        <section id="page-laporan" class="page-view" aria-label="Halaman Laporan Penjualan">
+          <div class="page-action-header">
+            <div>
+              <h3>Laporan Penjualan</h3>
+              <p id="lap-period-label">Periode Harian</p>
+            </div>
+            <div class="header-action-group">
+              <button type="button" id="laporan-export-csv-btn" class="btn btn-secondary">
+                <i data-lucide="download"></i>
+                <span>Ekspor CSV</span>
+              </button>
+              <button type="button" id="laporan-print-btn" class="btn btn-primary">
+                <i data-lucide="printer"></i>
+                <span>Cetak Laporan</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="tabs-bar" id="laporan-period-tabs">
+            <button type="button" class="tab-btn active" data-period="daily">Harian</button>
+            <button type="button" class="tab-btn" data-period="weekly">Mingguan (7 Hari)</button>
+            <button type="button" class="tab-btn" data-period="monthly">Bulanan</button>
+            <button type="button" class="tab-btn" data-period="yearly">Tahunan</button>
+            <button type="button" class="tab-btn" data-period="custom">Rentang Tanggal</button>
+          </div>
+
+          <div id="laporan-custom-range" class="toolbar-card hidden">
+            <div class="range-field">
+              <label for="laporan-start-date">Dari Tanggal</label>
+              <input type="date" id="laporan-start-date" class="form-control">
+            </div>
+            <div class="range-field">
+              <label for="laporan-end-date">Sampai Tanggal</label>
+              <input type="date" id="laporan-end-date" class="form-control">
+            </div>
+            <button type="button" id="laporan-apply-range-btn" class="btn btn-primary btn-sm">Terapkan</button>
+          </div>
+
+          <div class="stats-grid">
+            <article class="stat-card">
+              <div class="stat-card-top">
+                <span class="stat-label">Total Pendapatan</span>
+                <span class="stat-icon icon-orange"><i data-lucide="wallet"></i></span>
+              </div>
+              <div class="stat-value" id="lap-total-revenue">Rp 0</div>
+              <div class="stat-foot">Transaksi berstatus Dikonfirmasi Kasir</div>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-card-top">
+                <span class="stat-label">Total Transaksi</span>
+                <span class="stat-icon icon-navy"><i data-lucide="receipt"></i></span>
+              </div>
+              <div class="stat-value" id="lap-total-transactions">0</div>
+              <div class="stat-foot">Jumlah transaksi valid pada periode</div>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-card-top">
+                <span class="stat-label">Rata-rata / Transaksi</span>
+                <span class="stat-icon icon-emerald"><i data-lucide="calculator"></i></span>
+              </div>
+              <div class="stat-value" id="lap-avg-transaction">Rp 0</div>
+              <div class="stat-foot">Nilai belanja rata-rata pelanggan</div>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-card-top">
+                <span class="stat-label">Produk Terlaris</span>
+                <span class="stat-icon icon-amber"><i data-lucide="award"></i></span>
+              </div>
+              <div class="stat-value stat-value-sm" id="lap-top-product-name">-</div>
+              <div class="stat-foot">Menu pentol paling diminati</div>
+            </article>
+          </div>
+
+          <div class="card" style="margin-bottom: 20px;">
+            <div class="card-header">
+              <div>
+                <h4>Grafik Penjualan Periode Terpilih</h4>
+                <p>Tren pendapatan dari transaksi terkonfirmasi</p>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="chart-box">
+                <canvas id="laporan-sales-chart"></canvas>
+              </div>
+              <p id="laporan-chart-empty" class="chart-empty-note hidden">Belum ada data penjualan pada periode ini.</p>
+            </div>
+          </div>
+
+          <div class="dashboard-grid-2">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h4>Ringkasan Metode Pembayaran</h4>
+                  <p>Perbandingan Tunai, Transfer Bank, dan QRIS</p>
+                </div>
+              </div>
+              <div class="card-body" id="laporan-method-summary"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h4>Ringkasan Khusus Transaksi QRIS</h4>
+                  <p>Rekap status pembayaran QRIS (konfirmasi manual kasir)</p>
+                </div>
+              </div>
+              <div class="card-body" id="laporan-qris-summary"></div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top: 20px;">
+            <div class="card-header">
+              <div>
+                <h4>Peringkat Produk Terlaris</h4>
+                <p>Berdasarkan jumlah unit terjual pada periode terpilih</p>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>No</th>
+                      <th>Nama Produk Pentol</th>
+                      <th>Jumlah Terjual</th>
+                      <th class="text-right">Total Pendapatan</th>
+                    </tr>
+                  </thead>
+                  <tbody id="laporan-top-products-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. HALAMAN PENGATURAN -->
+        <section id="page-pengaturan" class="page-view" aria-label="Halaman Pengaturan">
+          <div class="settings-grid">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h4>Profil Usaha &amp; Informasi Struk</h4>
+                  <p>Identitas usaha yang tampil di aplikasi dan struk pembayaran</p>
+                </div>
+                <i data-lucide="store" class="card-header-icon"></i>
+              </div>
+              <div class="card-body">
+                <form id="settings-business-form">
+                  <div class="form-group">
+                    <label for="set-business-name">Nama Usaha</label>
+                    <input type="text" id="set-business-name" class="form-control" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="set-business-address">Alamat Usaha</label>
+                    <input type="text" id="set-business-address" class="form-control" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="set-business-phone">Nomor Telepon / WhatsApp</label>
+                    <input type="text" id="set-business-phone" class="form-control" placeholder="Contoh: 0812-xxxx-xxxx">
+                  </div>
+                  <div class="form-group">
+                    <label for="set-receipt-header">Subjudul / Catatan Atas Struk</label>
+                    <input type="text" id="set-receipt-header" class="form-control">
+                  </div>
+                  <div class="form-group">
+                    <label for="set-receipt-footer">Ucapan Terima Kasih (Bawah Struk)</label>
+                    <input type="text" id="set-receipt-footer" class="form-control">
+                  </div>
+
+                  <div class="form-group">
+                    <label>Logo Usaha untuk Struk</label>
+                    <div class="image-upload-box">
+                      <img id="set-logo-preview" src="assets/images/logo-pentol-asik.svg" alt="Preview Logo Usaha" class="image-upload-preview">
+                      <div class="image-upload-controls">
+                        <input type="file" id="set-logo-input" accept="image/*" class="form-control-file">
+                        <button type="button" id="btn-remove-logo" class="btn btn-outline-danger btn-sm hidden">
+                          <i data-lucide="rotate-ccw"></i>
+                          <span>Gunakan Logo Bawaan</span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <button type="submit" class="btn btn-primary">
+                    <i data-lucide="save"></i>
+                    <span>Simpan Pengaturan Usaha</span>
+                  </button>
+                </form>
+              </div>
+            </div>
+
+            <div class="settings-side-stack">
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <h4>Pengaturan QRIS Resmi Usaha</h4>
+                    <p>Disimpan di IndexedDB browser agar tidak memenuhi kuota LocalStorage</p>
+                  </div>
+                  <i data-lucide="qr-code" class="card-header-icon"></i>
+                </div>
+                <div class="card-body">
+                  <div class="qris-settings-preview-box">
+                    <img id="set-qris-preview" src="" alt="Preview QRIS Resmi" class="qris-settings-img hidden">
+                    <div id="set-qris-empty" class="qris-settings-empty">
+                      <i data-lucide="qr-code"></i>
+                      <p>Belum ada gambar QRIS resmi yang diunggah.</p>
+                    </div>
+                  </div>
+
+                  <div class="qris-upload-actions">
+                    <label class="btn btn-primary btn-sm" for="set-qris-input" style="cursor:pointer;">
+                      <i data-lucide="upload"></i>
+                      <span>Unggah Gambar QRIS Resmi</span>
+                    </label>
+                    <input type="file" id="set-qris-input" accept="image/*" class="hidden">
+
+                    <div id="set-qris-existing-actions" class="qris-existing-btns hidden">
+                      <button type="button" id="btn-replace-qris" class="btn btn-secondary btn-sm">
+                        <i data-lucide="refresh-cw"></i>
+                        <span>Ganti QRIS</span>
+                      </button>
+                      <button type="button" id="btn-remove-qris" class="btn btn-outline-danger btn-sm">
+                        <i data-lucide="trash-2"></i>
+                        <span>Hapus QRIS</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="info-callout" style="margin-top: 14px;">
+                    <i data-lucide="info"></i>
+                    <span>Unggah gambar QRIS resmi milik Pentol Asik Roni. Konfirmasi pembayaran tetap dilakukan secara manual oleh kasir melalui pengecekan aplikasi/dashboard merchant resmi.</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <h4>Backup &amp; Restore Data (JSON)</h4>
+                    <p>LocalStorage hanya menyimpan data di browser &amp; perangkat ini saja</p>
+                  </div>
+                  <i data-lucide="database" class="card-header-icon"></i>
+                </div>
+                <div class="card-body">
+                  <div class="backup-actions-row">
+                    <button type="button" id="btn-backup-json" class="btn btn-navy">
+                      <i data-lucide="download"></i>
+                      <span>Backup Data ke JSON</span>
+                    </button>
+                    <button type="button" id="btn-restore-json" class="btn btn-secondary">
+                      <i data-lucide="upload"></i>
+                      <span>Restore Data dari JSON</span>
+                    </button>
+                    <input type="file" id="restore-json-input" accept=".json,application/json" class="hidden">
+                  </div>
+
+                  <div class="danger-zone-box">
+                    <h5>Zona Reset Data</h5>
+                    <p>Setiap tindakan penghapusan memerlukan konfirmasi dan tidak dapat dibatalkan.</p>
+                    <div class="danger-zone-btns">
+                      <button type="button" id="btn-reset-transactions" class="btn btn-outline-danger btn-sm">
+                        <i data-lucide="trash"></i>
+                        <span>Hapus Riwayat Transaksi</span>
+                      </button>
+                      <button type="button" id="btn-reset-all-data" class="btn btn-danger btn-sm">
+                        <i data-lucide="alert-octagon"></i>
+                        <span>Hapus Semua Data Usaha</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL GLOBAL & TOAST NOTIFIKASI
+  ========================================================== -->
+  <div id="app-modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog" id="app-modal-dialog">
+      <div class="modal-header">
+        <h3 id="modal-title" class="modal-title">Judul Modal</h3>
+        <button type="button" id="modal-close-btn" class="icon-btn" aria-label="Tutup dialog">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+      <div id="modal-footer" class="modal-footer"></div>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- AREA CETAK KHUSUS STRUK / LAPORAN -->
+  <div id="print-area" class="print-area" aria-hidden="true"></div>
+
+  <!-- Ikon Lucide & Chart.js -->
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js"></script>
+
+  <!-- Skrip Aplikasi (Relative paths untuk GitHub Pages) -->
+  <script src="assets/js/utils.js"></script>
+  <script src="assets/js/storage.js"></script>
+  <script src="assets/js/dashboard.js"></script>
+  <script src="assets/js/produk.js"></script>
+  <script src="assets/js/stok.js"></script>
+  <script src="assets/js/kasir.js"></script>
+  <script src="assets/js/transaksi.js"></script>
+  <script src="assets/js/laporan.js"></script>
+  <script src="assets/js/pengaturan.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
+

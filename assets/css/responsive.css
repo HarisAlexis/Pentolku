@@ -1,0 +1,226 @@
+/* ==========================================================================
+   PENTOL ASIK DIGITAL — RESPONSIVE STYLESHEET
+   Desktop, Tablet (<= 1024px), Smartphone (<= 768px & <= 480px)
+   ========================================================================== */
+
+@media (max-width: 1200px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .phase-hero-banner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .identity-summary-box {
+    width: 100%;
+  }
+}
+
+@media (max-width: 1024px) {
+  .login-container {
+    grid-template-columns: 1fr;
+    max-width: 580px;
+  }
+
+  .login-brand-panel,
+  .login-form-panel {
+    padding: 30px 26px;
+  }
+
+  .dashboard-grid-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .topbar-clock {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Sidebar berubah menjadi drawer geser */
+  .sidebar {
+    transform: translateX(-100%);
+    width: 280px;
+    box-shadow: var(--shadow-lg);
+  }
+
+  .app-shell.mobile-sidebar-open .sidebar {
+    transform: translateX(0);
+  }
+
+  .app-shell.mobile-sidebar-open .sidebar-backdrop {
+    display: block;
+    animation: fadeIn 180ms ease-out;
+  }
+
+  .sidebar-collapse-btn {
+    display: none;
+  }
+
+  .sidebar-close-btn {
+    display: inline-flex;
+  }
+
+  .app-main-wrapper,
+  .app-shell.sidebar-collapsed .app-main-wrapper {
+    margin-left: 0;
+  }
+
+  .mobile-menu-btn {
+    display: inline-flex;
+  }
+
+  .topbar {
+    padding: 0 16px;
+    height: 64px;
+  }
+
+  .page-title {
+    font-size: 1.05rem;
+  }
+
+  .main-content {
+    padding: 18px 16px 28px;
+  }
+
+  .btn-label-desktop {
+    display: none;
+  }
+
+  .user-meta {
+    display: none;
+  }
+
+  .user-profile-chip {
+    padding: 3px;
+  }
+
+  .phase-hero-banner {
+    padding: 22px 20px;
+  }
+
+  .phase-hero-content h2 {
+    font-size: 1.3rem;
+  }
+
+  .quick-nav-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .module-placeholder-card {
+    padding: 28px 20px;
+    margin: 8px 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .login-screen {
+    padding: 16px 12px;
+  }
+
+  .login-brand-panel,
+  .login-form-panel {
+    padding: 24px 18px;
+  }
+
+  .login-brand-header h1 {
+    font-size: 1.2rem;
+  }
+
+  .demo-account-buttons {
+    grid-template-columns: 1fr;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+  }
+
+  .section-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+
+/* ==========================================================================
+   RESPONSIVE RULES — PHASE 2 - 5 MODULES
+   ========================================================================== */
+
+@media (max-width: 1280px) {
+  .stats-grid-5 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .products-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1024px) {
+  .pos-layout,
+  .settings-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pos-cart-card {
+    position: static;
+  }
+
+  .products-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .stats-grid-5 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pos-catalog-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .page-action-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .toolbar-card {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .toolbar-select,
+  .toolbar-date {
+    width: 100%;
+  }
+
+  .recipe-row,
+  .form-row-2,
+  .detail-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .stats-grid-5,
+  .products-grid,
+  .pos-catalog-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .payment-methods-grid {
+    grid-template-columns: 1fr;
+  }
+}

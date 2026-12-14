@@ -1,0 +1,96 @@
+/* ==========================================================================
+   PENTOL ASIK DIGITAL — PRINT STYLESHEET (STRUK & LAPORAN)
+   ========================================================================== */
+
+@media print {
+  @page {
+    margin: 10mm;
+  }
+
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    font-size: 11pt;
+  }
+
+  .login-screen,
+  .app-shell,
+  .modal-backdrop,
+  .toast-container {
+    display: none !important;
+  }
+
+  .print-area {
+    display: block !important;
+    width: 100%;
+  }
+
+  .receipt-paper {
+    max-width: 80mm;
+    margin: 0 auto;
+    border: none !important;
+    padding: 0 !important;
+  }
+
+  .report-print-sheet {
+    width: 100%;
+    color: #000000;
+  }
+
+  .report-print-header {
+    border-bottom: 2px solid #000000;
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+  }
+
+  .report-print-header h2 {
+    margin: 0 0 4px;
+    font-size: 15pt;
+  }
+
+  .report-print-header p {
+    margin: 2px 0;
+    font-size: 10pt;
+  }
+
+  .report-print-kpis {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .report-print-kpis > div {
+    border: 1px solid #CBD5E1;
+    padding: 8px 10px;
+    border-radius: 6px;
+  }
+
+  .report-print-kpis span {
+    display: block;
+    font-size: 9pt;
+    color: #475569;
+  }
+
+  .report-print-kpis strong {
+    font-size: 12pt;
+  }
+
+  .print-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 16px;
+    font-size: 10pt;
+  }
+
+  .print-table th,
+  .print-table td {
+    border: 1px solid #CBD5E1;
+    padding: 6px 8px;
+    text-align: left;
+  }
+
+  .print-table .text-right {
+    text-align: right;
+  }
+}

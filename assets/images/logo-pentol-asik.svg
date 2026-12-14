@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" fill="none">
+  <defs>
+    <linearGradient id="brandGrad" x1="12" y1="12" x2="108" y2="108" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FB923C"/>
+      <stop offset="55%" stop-color="#F97316"/>
+      <stop offset="100%" stop-color="#EA580C"/>
+    </linearGradient>
+    <linearGradient id="navyGrad" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+  </defs>
+  <rect x="6" y="6" width="108" height="108" rx="28" fill="url(#brandGrad)"/>
+  <rect x="12" y="12" width="96" height="96" rx="22" stroke="#FFFFFF" stroke-opacity="0.24" stroke-width="2"/>
+  <!-- Skewer line -->
+  <line x1="34" y1="86" x2="86" y2="34" stroke="#FFF7ED" stroke-width="4.5" stroke-linecap="round"/>
+  <!-- Three pentol spheres -->
+  <circle cx="46" cy="74" r="11.5" fill="url(#navyGrad)" stroke="#FFF7ED" stroke-width="2.5"/>
+  <circle cx="60" cy="60" r="12.5" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.5"/>
+  <circle cx="74" cy="46" r="11.5" fill="url(#navyGrad)" stroke="#FFF7ED" stroke-width="2.5"/>
+  <!-- Subtle shine -->
+  <circle cx="56" cy="56" r="3" fill="#F97316" fill-opacity="0.85"/>
+  <circle cx="43" cy="71" r="2.5" fill="#FB923C" fill-opacity="0.8"/>
+  <circle cx="71" cy="43" r="2.5" fill="#FB923C" fill-opacity="0.8"/>
+</svg>
+
